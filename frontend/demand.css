@@ -1,0 +1,41 @@
+body {
+  margin: 0;
+  background: #f4faf4;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.container {
+  width: 90%;
+  max-width: 900px;
+  text-align: center;
+}
+
+h1 {
+  color: #2e7d32;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.tagline {
+  color: #4e6b4e;
+  margin-bottom: 24px;
+}
+
+canvas {
+  background: #fff;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.summary-note {
+  margin-top: 28px;
+  background: #eaffea;
+  padding: 16px;
+  border-radius: 10px;
+  border-left: 6px solid #4caf50;
+  text-align: left;
+}

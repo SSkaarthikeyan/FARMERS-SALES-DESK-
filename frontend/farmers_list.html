@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Farmers List</title>
+  <link rel="stylesheet" href="farmers_list.css">
+</head>
+<body>
+
+<div class="container">
+  <h1> Registered Farmers</h1>
+  <p class="tagline">Displaying records stored in your local database.</p>
+
+  <table id="farmersTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Location</th>
+        <th>Contact</th>
+        <th>Crops</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Data will be inserted here by JS -->
+    </tbody>
+  </table>
+</div>
+
+<script>
+async function loadFarmers() {
+  const res = await fetch("http://127.0.0.1:5000/farmers");
+  const farmers = await res.json();
+  
+  const tbody = document.querySelector("#farmersTable tbody");
+  tbody.innerHTML = "";
+
+  if (farmers.length === 0) {
+    tbody.innerHTML = "<tr><td colspan='5' style='text-align:center;'>No farmers found</td></tr>";
+    return;
+  }
+
+  farmers.forEach(f => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${f.id}</td>
+      <td>${f.name}</td>
+      <td>${f.location}</td>
+      <td>${f.contact}</td>
+      <td>${f.crops}</td>
+    `;
+    tbody.appendChild(row);
+  });
+}
+
+loadFarmers();
+</script>
+
+</body>
+</html>

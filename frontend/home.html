@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="assets/js/guard.js"></script>
+
+  <meta charset="UTF-8">
+  <title>Farmer Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f6f9f6;
+    }
+
+    .navbar {
+      background-color: #3a7d44;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 40px;
+      font-size: 18px;
+    }
+
+    .navbar .logo {
+      font-weight: bold;
+      font-size: 22px;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar ul li {
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .navbar ul li:hover {
+      color: #c4f0c2;
+    }
+
+    .content {
+      padding: 40px;
+      text-align: center;
+    }
+
+    .content h2 {
+      color: #3a7d44;
+    }
+
+    iframe {
+      width: 90%;
+      height: 600px;
+      border: none;
+      margin-top: 20px;
+    }
+   .logout-btn {
+    background: #ff5252;
+    padding: 6px 14px;
+    border-radius: 8px;
+    color: white !important;
+    font-weight: 600;
+    transition: 0.3s ease;
+  }
+
+  .logout-btn:hover {
+    background: #d62828;
+    transform: scale(1.05);
+  }
+
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo"> Farmer's Sales Desk</div>
+    <ul>
+      <li onclick="loadTool('dashboard')">Dashboard</li>
+      <li onclick="loadTool('crop_predictor')">Crop Predictor</li>
+      <li onclick="loadTool('demand')">Demand</li>
+      <li onclick="loadTool('farmers_list')">Farmers List</li>
+      <li class="logout-btn" onclick="logout()">Logout</li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <h2>Welcome, Farmer!</h2>
+    <iframe id="tool-frame" src=""></iframe>
+  </div>
+
+  <script>
+  function loadTool(tool) {
+    document.getElementById("tool-frame").src = `${tool}.html`;
+  }
+</script>
+
+<script>
+function loadTool(tool) {
+  document.getElementById("tool-frame").src = `${tool}.html`;
+}
+</script>
+
+<script>
+  loadTool("dashboard");
+</script>
+<script>
+  function logout() {
+    localStorage.removeItem("farmer_id");
+    window.location.href = "index.html";
+  }
+</script>
+
+
+</body>
+</html>
